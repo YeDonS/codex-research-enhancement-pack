@@ -16,6 +16,7 @@ Use this skill when a research task spans multiple sessions, phases, tools, repo
 - Constraints: time, budget, compute, data access, ethics, dependencies, and user approvals.
 - Known milestones, blockers, risks, recurring tasks, and external deadlines.
 - Desired review cadence and notification/automation preferences, if any.
+- Resource-window or quota-update timing, heartbeat message, timezone assumption, stop condition, and platform-policy limits when the user asks for recurring reminders.
 
 ## Procedure
 
@@ -35,16 +36,21 @@ Use this skill when a research task spans multiple sessions, phases, tools, repo
 5. Maintain the work queue:
    - Keep at most one item in progress.
    - Choose 1-3 next actions that can produce inspectable evidence in the current session.
-6. Record execution evidence:
+6. Manage resource windows and lightweight heartbeat reminders when requested:
+   - Convert the user's reset/update time into explicit local wall-clock times and record the timezone assumption.
+   - Use the smallest harmless reminder that reopens context or asks for a next action; do not schedule heavy work just to consume quota.
+   - Record purpose, cadence, message, destination, owner, and stop condition.
+   - Treat the cadence as operational support for a research goal, not as evidence that the research task advanced.
+7. Record execution evidence:
    - For each action, record inputs, commands, changed files, outputs, validation, and remaining uncertainty.
-7. Keep a decision log:
+8. Keep a decision log:
    - Record decisions, alternatives, evidence, owner, date, and reversal condition.
    - Distinguish user decisions from agent assumptions.
-8. Handle blockers and drift:
+9. Handle blockers and drift:
    - Try concrete alternatives before escalating.
    - Do not mark blocked on first occurrence; track recurrence and the exact condition.
    - Reject unrelated work or scope shrinkage unless it materially advances a completion criterion.
-9. Review and hand off:
+10. Review and hand off:
    - At each stage, review what improved capability, what was generic, and what should be deleted or rewritten.
    - End with a next action that can be executed without rereading the full conversation.
 
@@ -74,6 +80,9 @@ Use this skill when a research task spans multiple sessions, phases, tools, repo
 ## Decision Log
 | Decision | Evidence | Alternative | Reversal Condition |
 
+## Automation Cadence
+| Trigger Window | Message | Purpose | Owner | Stop Condition | Risk |
+
 ## Risks and Blockers
 | Condition | Occurrences | Mitigation | Escalation Trigger |
 
@@ -92,6 +101,8 @@ Use this skill when a research task spans multiple sessions, phases, tools, repo
 - Milestones describe outcomes and acceptance evidence, not only activities.
 - Completion is never inferred from budget exhaustion, elapsed time, green structure checks, or plausible prose.
 - Blockers record recurrence, attempted mitigations, and the condition needed to resume.
+- Heartbeat reminders are user-authorized, lightweight, timezone-explicit, and have a stop condition.
+- Recurring prompts do not claim to increase platform quota, bypass policy, or substitute for real progress evidence.
 - The next session can continue from files and logs without reconstructing chat history.
 - Stage reviews explicitly identify effective methods, generic advice, and delete/rewrite candidates.
 
@@ -104,3 +115,4 @@ Use this skill when a research task spans multiple sessions, phases, tools, repo
 - If handoff is vague, add paths, commands, outputs, decisions, risks, and the next executable action.
 - If completion is claimed early, run a requirement-by-requirement audit and reopen every unproven item.
 - If a repair request mixes diagnosis and changes, finish the inspection first and request approval before mutating the target unless the user has explicitly authorized immediate changes.
+- If a heartbeat cadence becomes noisy, policy-ambiguous, or detached from a concrete research goal, pause it, replace it with a review reminder, or delete it.

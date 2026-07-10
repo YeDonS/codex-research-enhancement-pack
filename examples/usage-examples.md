@@ -259,7 +259,30 @@ $experiment-design-planner 处理两篇系统论文和已有笔记。
 - 把 promotion、mapping update、fast/slow GC 和 demotion 写入总 WA 模型。
 - 输出 trace pilot、correctness MVP 和后续优化的分阶段路线。
 
-## 示例 11：压缩多轮系统项目对话
+## 示例 11：资源窗口与轻量 Heartbeat
+
+```text
+使用 $research-program-manager 学习这条小红书方法并配置当前线程 heartbeat：
+
+来源：一条关于 Codex/Claude 额度节奏的小红书笔记。
+规则：如果下次更新时间是下午 4:08，就在 17:00、22:00、03:00、08:00
+给我发“1+1+？”。
+
+要求：
+1. 先说明页面正文和评论是否可读；不可读则只使用我粘贴的规则。
+2. 把可迁移方法写成资源窗口 cadence，而不是照抄“最大化额度”。
+3. 更新 research-program-manager、workflow 和 checklist。
+4. 创建轻量 heartbeat，并记录时区假设、停止条件和风险。
+5. 后续 review 判断它是否减少上下文断裂；如果只是噪声就停用。
+```
+
+预期输出：
+
+- 只生成轻量提醒，不启动重任务。
+- 明确这不是科研进展证据，也不保证增加额度。
+- 在 `progress.md` 记录输入、结论、产物、验证和下一步。
+
+## 示例 12：压缩多轮系统项目对话
 
 ```text
 使用 $research-knowledge-curator 和 $research-program-manager 整理一个

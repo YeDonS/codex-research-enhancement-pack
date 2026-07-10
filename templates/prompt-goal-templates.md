@@ -113,3 +113,24 @@
 5. 输出 issue register、decision/assumption log、do-not-repeat 和不超过一页的 context capsule。
 6. 私有对话与本机路径只写入项目私有 handoff，不进入公开 repo。
 ```
+
+## 10. 资源窗口与轻量 Heartbeat 模板
+
+```text
+使用 $research-program-manager 为这个长期任务设置轻量 heartbeat。
+
+输入：
+- 当前目标：<目标或线程>
+- 更新时间/资源窗口：<例如 下午 4:08 更新>
+- 希望提醒时间：<例如 17:00、22:00、03:00、08:00>
+- 提醒内容：<例如 1+1+？>
+- 时区假设：<本地时区/指定时区>
+- 停止条件：<任务完成/用户取消/提醒太频繁/平台规则不允许>
+
+要求：
+1. 先把时间转成明确的 wall-clock cadence，并记录时区假设。
+2. 只创建轻量提醒，不启动重任务或批量请求。
+3. 输出 Heartbeat Cadence Record：时间点、消息、目的、owner、停止条件、风险。
+4. 下一次唤醒时先检查最新用户消息和目标状态，再决定是否继续。
+5. 不把 heartbeat 当成科研进展证据；真正进展仍要由文件、命令、实验或 review 证明。
+```

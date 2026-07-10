@@ -1,6 +1,6 @@
 # Codex 科研能力增强进度记录
 
-更新时间：2026-06-22
+更新时间：2026-07-09
 
 ## 包级进展
 
@@ -41,6 +41,8 @@
 - v1.7：在真实存储模拟器代码修复任务中验证 `research-program-manager`、`reproduction-data-analyst` 和 `experiment-design-planner`；新增模型契约、完整请求直方图、sample conservation、严格 run manifest 和 counter-gated mechanism attribution。
 - v1.7 verdict：静态、合成模型、分析器、manifest 和 FIO dry-run 通过；目标 Linux module build/load/stress 未执行，因此 runtime correctness 仍为 Partial。
 - v1.7 completion audit：六条原始完成标准逐项 Proven；11 个 skill、9 类 workflow、12 组 checklist、9 类模板、rubric、12 个示例、14 组 fixture/output、安装一致性和 Markdown 链接均已验证；PR #1 已合并，GitHub `main` 已读回确认版本为 v1.7。
+- v1.8：学习一条“额度窗口”小红书笔记，把可用部分重写为长期任务的轻量 heartbeat cadence；更新 `research-program-manager`、workflow、checklist、prompt 模板、使用示例、用户手册、验证记录和阶段 review。
+- v1.8 verdict：当前线程 heartbeat 已创建，按 17:00、22:00、03:00、08:00 发送 `1+1+？`；该方法仅作为上下文恢复和任务节奏工具，不声称增加额度或绕过平台限制。
 
 ## 批次 2026-06-21：小红书 Codex/Skill/科研工作流笔记
 
@@ -78,6 +80,12 @@
 |---|---|---|---|---|
 | 存储模拟器 HP/LP timing 代码、latency1/2/3 wrapper、SQLite/FIO 脚本、静态测试、分析器和私有对话审计 | 模拟器调度必须声明 model boundary；p99 结论必须保留可复算 raw histogram 并检查 sample conservation；机制归因必须有非零 trigger/use counter；baseline/treatment 必须先通过 hash、flags、seed、workload 和 drain policy 的 run-manifest 比较。 | 更新 `reproduction-data-analyst`、`experiment-design-planner`；新增[真实代码验证](validation/real-task-storage-simulator-repair-2026-06-22.md)和 v1.7 review；目标项目新增模型 trace、严格 manifest、完整直方图、分析器测试和 runbook。 | 静态 invariants、合成模型、分析器、manifest unit test、Python/shell syntax 和单例 FIO dry-run Pass；目标 Linux module build/load/stress Pending，因此不声称 runtime/physical validity。 | 在目标 Linux 内核构建并加载模块；跑 canonical 四变体矩阵；只比较 compile/model/metric 三重契约均通过的 manifest，并保留 foreground/post-drain counters。 |
 
+## 学习批次 2026-07-09：额度窗口与轻量 Heartbeat
+
+| 输入材料 | 提炼结论 | 转化产物 | 验证结果 | 下一步 |
+|---|---|---|---|---|
+| 小红书笔记：[最大化 codex claude额度小技巧](https://www.xiaohongshu.com/discovery/item/6a2cc0c30000000006020733?source=webshare&xhsshare=pc_web&xsec_token=CBa1pelyOTsSmKps8YJma8wH9QR5r4rHBXl35lNd6-ks0=&xsec_source=pc_share)；用户提供的可见规则：若下次更新时间为 16:08，则在 17:00、22:00、03:00、08:00 发送 `1+1+？` | 可迁移方法是“资源窗口 + 轻量 heartbeat”而非简单最大化额度。适用场景是长任务跨窗口恢复上下文、提醒下一步或保持任务节奏。风险是页面正文/评论未公开读取、时区错位、提醒噪声、以及把心跳误用为规避平台限制或科研进展证据。 | 更新 `research-program-manager`；新增 workflow #10、checklist M、prompt 模板 #10、使用示例 #11、用户手册说明；新增[额度心跳验证](validation/quota-heartbeat-cadence-2026-07-09.md)和 v1.8 review。 | 当前线程 heartbeat 已创建并启用，按用户指定四个时间点发送精确消息。公开页面正文和评论未验证；本批只基于用户粘贴规则，不推断评论。 | 下一轮观察提醒是否减少上下文断裂；若时间不准、噪声过高或平台规则不允许，暂停或删除自动化。 |
+
 ## 本批次沉淀出的能力
 
 | 能力 | 触发条件 | 输入材料 | 执行步骤 | 输出格式 | 质量标准 | 失败时修正 |
@@ -92,6 +100,7 @@
 | 投稿准备审查 | 用户要投稿、发预印本、交 camera-ready、写 rebuttal 或 revision | Manuscript、figures、tables、supplement、实验日志、证据卡、目标 venue 规则、reviewer comments | 明确 submission scope；审 claim-evidence；审 figure/table；审 reproducibility、anonymity、page limit、data/code availability；审 reviewer response；给出 ready/minor/major/blocked | Submission Readiness Review、findings、claim-evidence map、figure/table audit、compliance checklist、next actions | findings 先于润色；每个 blocker 有位置/路径/规则依据；unsupported claim 和 venue blocker 不能进入 ready | venue 规则缺失则标 unresolved；证据路径缺失则不批准 claim；匿名/页数/复现缺口先修复再 polish |
 | 科研知识库整理 | 用户要整理 Obsidian/Zotero、论文卡、证据卡、实验卡、文献矩阵或项目索引 | PDF、Zotero/BibTeX、已有笔记、证据卡、实验日志、截图、评论、目标 vault 结构 | 定义整理范围；审 source quality；选择 note type；规范 metadata；去重和保留冲突；先写 note plan；输出 handoff | Research Knowledge Curation Report、source audit、note plan、claim registry、dedupe/conflict log、write queue、review queue | 证据优先而非摘要堆积；abstract-only 不进强证据；重复和冲突显式处理；下一轮可从 queue 接续 | 结构缺失先提 schema；来源太多先抽样；证据定位缺失入 review queue；遵守已有 vault 约定 |
 | 长期科研计划管理 | 目标跨天、跨工具、跨论文/实验/写作阶段，或需要持续追踪 | 完整目标、完成标准、workspace、progress、handoff、日志、约束、blockers | 固定 charter；逐项 evidence audit；建 milestones；维护单一 active queue；记录执行/决策/blocker；阶段 review 和 handoff | Research Program Status、requirement audit、milestones、work queue、execution/decision log、risks/blockers、next session | 目标不漂移；进度有权威证据；只有一个 in-progress；complete/blocked 不提前；下一会话可恢复 | 活动过多缩 active queue；证据弱查真实 artifact；scope drift 删除；blocker 记录次数和升级阈值 |
+| 资源窗口与轻量 Heartbeat 管理 | 用户提供额度更新时间、跨天工作窗口或要求定时向线程发送轻量提醒 | 更新时间、提醒时间、提醒内容、目标线程、时区假设、停止条件、平台限制 | 将相对时间转成明确 cadence；确认提醒目的；创建轻量 heartbeat；记录 owner、风险和停止条件；下次唤醒先读最新目标状态 | Heartbeat Cadence Record、automation 创建记录、停用条件、阶段 review | 用户授权；消息轻量；不跑重任务；不声称增加额度或绕过限制；不把心跳当科研进展证据 | 时间错位则修正时区；噪声高则降频或暂停；平台规则不允许则删除自动化并改手动提醒 |
 | 科研任务 handoff/review | 任务跨天、跨工具、跨 PR，或需要 ChatGPT/Codex 协作 | repo、任务目标、改动 diff、实验日志、数据文件路径 | 建分支；限定范围；执行；写 handoff；独立审查；用户拍板 | `docs/handoff/latest.md`、任务记录、PR/review 清单 | diff 可审查；未改内容写清楚；风险和下一步明确 | 范围不清先问；误改无关模块则回退本任务改动；二进制走外部通道 |
 
 ## 待验证问题
@@ -102,8 +111,9 @@
 - `experiment-design-planner` 已在真实系统代码中验证 manifest、模型 trace 和机制计数设计；目标内核 runtime 尚未执行，仍不能判为完整 execution pass。
 - `reproduction-data-analyst` 已在真实代码修复中通过静态、分析器、manifest 和 dry-run 验证；仍需目标 Linux module build/load/stress 和真实四变体结果。
 - `research-knowledge-curator` 和 `research-program-manager` 已通过一组真实多会话项目；仍需在独立项目复跑，检查是否真能减少追问和返工。
+- 资源窗口 heartbeat 已创建，但还需观察一次完整周期，验证是否减少上下文断裂而不是制造噪声。
 - 长期任务 handoff 是否适合非代码科研任务，需要用一次数据分析或文献综述任务试跑。
-- 最小 eval fixture 已完成同会话 smoke eval 并拆分为独立输出文件，但尚未由独立会话逐项执行；下一步应独立重跑 13 个 fixture 并记录评分。
+- 最小 eval fixture 已完成同会话 smoke eval 并拆分为独立输出文件，但尚未由独立会话逐项执行；下一步应独立重跑 14 个 fixture 并记录评分。
 
 ## 下一步计划
 
@@ -115,3 +125,4 @@
 6. 用一个真实 Obsidian/Zotero 写入任务运行 `research-knowledge-curator`，验证 frontmatter、backlinks、write queue 和 review queue 是否可维护。
 7. 对 Goal Brief 做 A/B，记录首次执行追问数、返工数和可验证完成率。
 8. 下一批小红书笔记继续按本表五栏追加，不覆盖旧结论。
+9. 观察 v1.8 heartbeat 的下一轮唤醒效果；若无助于任务恢复，删除或降频。

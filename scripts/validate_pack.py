@@ -41,10 +41,14 @@ REQUIRED_FILES = [
     "reviews/stage-2026-06-21-v1.4-review.md",
     "reviews/stage-2026-06-21-v1.5-review.md",
     "reviews/stage-2026-06-22-v1.6-review.md",
+    "reviews/stage-2026-06-22-v1.7-review.md",
+    "reviews/stage-2026-07-09-v1.8-review.md",
     "validation/phase-1-validation.md",
     "validation/real-task-hot-value-tiering-2026-06-21.md",
     "validation/goal-prompt-and-conversation-curation-2026-06-22.md",
     "validation/goal-completion-audit-2026-06-22.md",
+    "validation/real-task-storage-simulator-repair-2026-06-22.md",
+    "validation/quota-heartbeat-cadence-2026-07-09.md",
     "evals/eval-plan.md",
 ]
 

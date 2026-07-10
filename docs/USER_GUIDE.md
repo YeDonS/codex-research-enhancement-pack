@@ -45,7 +45,7 @@ python3 scripts/install_skills.py --all
 | 写综述/论文段落/审稿回复 | `$research-synthesis-writer` | 证据卡、结果、冲突、目标文本类型 |
 | 投稿前检查 | `$submission-readiness-reviewer` | manuscript、figures/tables、日志、venue 规则 |
 | 整理 Obsidian/Zotero/项目对话 | `$research-knowledge-curator` | PDF、旧笔记、实验日志、会话导出、thread IDs、vault/项目约定 |
-| 管理长期科研计划 | `$research-program-manager` | 完整目标、完成标准、当前证据、约束、里程碑和阻塞 |
+| 管理长期科研计划和 heartbeat | `$research-program-manager` | 完整目标、完成标准、当前证据、约束、里程碑、阻塞、更新时间和提醒偏好 |
 | 跨天任务交接和独立 review | `$research-handoff-review` | 目标、改动、命令、产物路径、风险 |
 
 ## 4. 推荐科研链路
@@ -77,6 +77,14 @@ python3 scripts/install_skills.py --all
 4. 用 `$research-handoff-review` 生成下一会话可直接执行的交接。
 5. 对话已膨胀时，用 `$research-knowledge-curator` 先建 conversation inventory、decision/assumption log 和 context capsule，再继续执行。
 
+### 资源窗口与轻量 Heartbeat
+
+1. 只在用户明确要求时设置定时提醒。
+2. 将更新时间和提醒时间写成明确的本地 wall-clock cadence，并记录时区假设。
+3. 提醒内容保持轻量，用来恢复上下文或提示下一步，不启动重任务。
+4. 每个 heartbeat 都要有目的、owner、停止条件和风险说明。
+5. 下次唤醒时先读最新用户消息和目标状态；不要用过期计划直接推进。
+
 ## 5. 处理新笔记批次
 
 每一批都必须：
@@ -97,6 +105,7 @@ python3 scripts/install_skills.py --all
 - 投稿准备先检查 blocker，再做语言润色。
 - 知识库先做 source audit 和 note plan，不批量制造摘要。
 - 长期目标不能因预算耗尽、文件存在或结构检查通过而提前标记完成。
+- Heartbeat 自动化不能被写成增加额度、绕过限制或证明科研进展的证据。
 
 ## 7. 验证
 
@@ -112,4 +121,5 @@ python3 scripts/install_skills.py --all
 - [WiscKey + HotRAP：面向范围扫描的分层 Value Log](../validation/real-task-hot-value-tiering-2026-06-21.md)：展示如何从两篇全文证据出发，淘汰弱创新表述，形成研究问题、系统草图、GC/一致性协议、2 GB capacity policy、实验 guardrails 和 stop/revise/continue 规则。
 - [Goal Prompt 与项目对话压缩](../validation/goal-prompt-and-conversation-curation-2026-06-22.md)：展示如何把多轮对话压成 Goal Brief、证据状态、重复问题簇、决策日志和可恢复 context capsule。
 - [真实存储模拟器修复](../validation/real-task-storage-simulator-repair-2026-06-22.md)：展示 model contract、严格 run manifest、原始直方图守恒和 counter-gated mechanism attribution。
+- [额度心跳节奏](../validation/quota-heartbeat-cadence-2026-07-09.md)：展示如何把外部“额度技巧”重写为带边界的长期任务 heartbeat，而不是照抄为规避限制的自动请求。
 - 真实任务报告中的 `Pass` 只评价对应 skill 产物；没有运行代码时，实验设计必须标 `plan-only` 或 `Partial Pass`。
